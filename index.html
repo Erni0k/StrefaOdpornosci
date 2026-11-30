@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strefa odporności – Proste hasło, wielki problem!</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="assets/sygnet.svg" type="image/svg+xml"><rect width='16' height='16' fill='%2304070a'/><text x='1' y='13' font-family='monospace' font-size='13' fill='%2339ff7a'>&gt;_</text></svg>">
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
+
+<!-- ============ PASEK STATUSU ============ -->
+<div class="topbar">
+<header class="statusbar">
+  <span class="logo-slot" data-logo="small"></span>
+  <span class="prompt">gość@<span class="host">strefa-odpornosci</span>:~$ <span id="sb-path">./start</span><span class="blink">█</span></span>
+  <span class="spacer"></span>
+  <span class="dim" id="sb-net">[ NET: ? ]</span>
+  <span class="dim">[ <span id="sb-clock">--:--:--</span> ]</span>
+  <button id="btn-font-down" title="Mniejsza czcionka">A-</button>
+  <button id="btn-font-up" title="Większa czcionka (duży ekran)">A+</button>
+  <button id="btn-fx" title="Włącz/wyłącz efekty CRT">FX</button>
+  <button id="btn-full" title="Pełny ekran (F)">⛶</button>
+</header>
+
+<nav class="tabs" id="tabs">
+  <a href="#start" data-k="0"><span class="k">0</span> start</a>
+  <a href="#fraza" data-k="1"><span class="k">1</span> hasło czy fraza?</a>
+  <a href="#lamanie" data-k="2"><span class="k">2</span> łamanie na czas</a>
+  <a href="#hashe" data-k="3"><span class="k">3</span> hasła w bazach</a>
+  <a href="#wycieki" data-k="4"><span class="k">4</span> wycieki</a>
+  <a href="#mfa" data-k="5"><span class="k">5</span> MFA i menedżer</a>
+  <a href="#phishing" data-k="6"><span class="k">6</span> phishing</a>
+  <a href="#rozpoznaj" data-k="7"><span class="k">7</span> rozpoznaj phishing</a>
+  <a href="#quiz" data-k="8"><span class="k">8</span> quiz</a>
+  <a href="#virustotal" data-k="9"><span class="k">9</span> virustotal</a>
+  <a href="#prowadzacy" data-k="p" class="org"><span class="k">P</span> prowadzący</a>
+</nav>
+</div>
+
+<main>
+
+<!-- ============ 0. START ============ -->
+<section class="view" id="v-start" data-title="./start">
+  <div class="hero">
+    <div class="logo-big logo-slot" data-logo="big"></div>
+    <div>
+      <pre class="banner" id="banner-main" aria-label="Strefa odporności"></pre>
+      <div class="dim" id="start-sub"></div>
+    </div>
+  </div>
+  <p class="hook">Ile wytrzyma <b>Twoje hasło</b>? Sprawdź w Strefie odporności.</p>
+  <p class="typed" id="typed"></p>
+
+  <div class="grid three cards">
+    <a class="card" href="#lamanie"><div class="ci">[#]&gt;_</div><h3>Łamanie na czas</h3><p>Podaj przykładowe hasło i zobacz, jak szybko by padło.</p></a>
+    <a class="card" href="#fraza"><div class="ci">a-b-c</div><h3>Hasło czy fraza?</h3><p>Dlaczego „kalosz-tramwaj-mgła” bije „P@ssw0rd!”.</p></a>
+    <a class="card" href="#hashe"><div class="ci">#5f4d</div><h3>Hasła w bazach danych</h3><p>Łamiemy na żywo wyciekłą bazę: MD5 kontra wolne hashe.</p></a>
+    <a class="card" href="#wycieki"><div class="ci">&lt;!&gt;</div><h3>Czy moje dane wyciekły?</h3><p>Have I Been Pwned – co oznacza wynik i co dalej.</p></a>
+    <a class="card" href="#rozpoznaj"><div class="ci">@?!</div><h3>Rozpoznaj phishing</h3><p>Prawdziwa wiadomość czy oszustwo? Sprawdź się.</p></a>
+    <a class="card" href="#quiz"><div class="ci">[?]</div><h3>Quiz</h3><p>Kilka pytań o hasłach i cyberhigienie.</p></a>
+  </div>
+
+  <div class="panel amber" style="margin-top:1.6rem">
+    <span class="pt">zadanie domowe – wybierz jedno</span>
+    <div class="grid three">
+      <div><h3>1. Zmień jedno hasło</h3><p>To, które powtarzasz najczęściej. Zrób z niego frazę z 4–6 słów.</p></div>
+      <div><h3>2. Włącz MFA</h3><p>Zacznij od poczty – kto ma Twój e-mail, resetuje resztę haseł.</p></div>
+      <div><h3>3. Zainstaluj menedżer haseł</h3><p>Jedno hasło główne, reszta losowa i różna dla każdego serwisu.</p></div>
+    </div>
+  </div>
+
+  <div class="privacy-banner">Nie wpisuj tu swoich prawdziwych haseł – używaj przykładów. Strona nic nie zapisuje i nie wysyła, a po chwili bezczynności sama czyści wszystkie pola.</div>
+</section>
+
+<!-- ============ 1. HASŁO CZY FRAZA ============ -->
+<section class="view" id="v-fraza" data-title="./haslo_czy_fraza">
+  <h2 class="h-term">Hasło czy fraza?</h2>
+  <p class="lead">Długość jest ważniejsza niż złożoność. Fraza z kilku przypadkowych słów jest łatwiejsza do zapamiętania i trudniejsza do złamania niż krótkie „skomplikowane” hasło.</p>
+
+  <div class="grid two">
+    <div class="panel">
+      <span class="pt">porównanie</span>
+      <table class="t" id="compare-table">
+        <thead><tr><th>przykład</th><th>długość</th><th>siła</th><th>MD5 / 1 GPU</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="dim" style="font-size:.85rem">Szacunek dla serwisu, który przechowuje hasła jako szybki hash MD5, i atakującego z jedną kartą graficzną. Szczegóły w zakładce <a href="#lamanie">łamanie na czas</a>.</p>
+    </div>
+
+    <div class="panel">
+      <span class="pt">aktualne zalecenia</span>
+      <ul class="term-list">
+        <li><b>Długość ponad złożoność</b> – min. 12–15 znaków, a najlepiej fraza z 4–6 słów.</li>
+        <li><b>Osobne hasło do każdej usługi</b> – wyciek jednej nie otwiera pozostałych.</li>
+        <li><b>Sprawdzaj hasła pod kątem wycieków</b> – hasło z wycieku jest na liście każdego atakującego.</li>
+        <li><b>Bez wymuszonej zmiany co miesiąc</b> – zmieniaj, gdy jest powód (wyciek, podejrzenie).</li>
+        <li><b>Unikaj tego, co o Tobie wiadomo</b> – imię, rok urodzenia, klub, imię psa.</li>
+        <li><b>Zamiany a→@, o→0 nie pomagają</b> – atakujący sprawdzają je automatycznie.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel">
+    <span class="pt">generator fraz</span>
+    <div class="row">
+      <span class="dim">słów:</span>
+      <select id="pp-count"><option>4</option><option>5</option><option selected>6</option><option>7</option></select>
+      <span class="dim">separator:</span>
+      <select id="pp-sep"><option value="-">-</option><option value=".">.</option><option value=" ">spacja</option><option value="_">_</option></select>
+      <label class="check" style="padding:0"><input type="checkbox" id="pp-ascii"> bez polskich znaków</label>
+      <button id="pp-gen" class="cyan">losuj frazę</button>
+    </div>
+    <p class="big-num" id="pp-out" style="margin:.8rem 0 .3rem; word-break:break-word">…</p>
+    <p class="dim" id="pp-info"></p>
+    <p class="dim" style="font-size:.88rem">Losujemy kryptograficznie bezpiecznym generatorem przeglądarki. Najlepsza fraza to taka, którą wymyślisz sam z nietypowych słów i ułożysz w zabawny obrazek w głowie, np. <i>„żyrafa w kaloszach jedzie tramwajem”</i>. Nie używaj cytatów ani tekstów piosenek – są w słownikach.</p>
+  </div>
+</section>
+
+<!-- ============ 2. ŁAMANIE NA CZAS ============ -->
+<section class="view" id="v-lamanie" data-title="./lamanie_na_czas">
+  <h2 class="h-term">Łamanie na czas</h2>
+  <p class="lead">Podaj <b>przykładowe</b> hasło, a pokażemy, jak szybko komputer by je odgadł. Atakujący nie zgaduje na ślepo: najpierw sprawdza listy popularnych haseł, słowa, imiona i daty, a dopiero na końcu wszystkie kombinacje znaków (brute-force).</p>
+  <div class="privacy-banner">Nie wpisuj prawdziwego hasła! Wpisz hasło o podobnej budowie. Wszystko liczy się tylko na tym komputerze.</div>
+
+  <div class="panel">
+    <span class="pt">cel ataku</span>
+    <div class="input-wrap"><span class="ps">hasło&gt;</span><input type="text" id="pw-in" autocomplete="off" spellcheck="false" placeholder="wpisz przykładowe hasło…" maxlength="64"></div>
+    <div class="row mt" id="pw-examples"></div>
+  </div>
+
+  <div class="grid two">
+    <div class="panel">
+      <span class="pt">wynik</span>
+      <div class="verdict" id="pw-verdict">—</div>
+      <div class="meter" id="pw-meter"></div>
+      <p class="dim" id="pw-bits"></p>
+      <h3>Jak atakujący widzi to hasło:</h3>
+      <div class="seg-list" id="pw-segs"></div>
+      <p class="dim" id="pw-advice"></p>
+    </div>
+    <div class="panel">
+      <span class="pt">ile by to trwało?</span>
+      <div class="row"><span class="dim">sprzęt atakującego:</span>
+        <select id="pw-gpus">
+          <option value="1">1 karta graficzna</option>
+          <option value="10">10 kart (koparka)</option>
+          <option value="1000">1000 kart (chmura / botnet)</option>
+        </select>
+      </div>
+      <table class="t" id="pw-times" style="margin-top:.6rem">
+        <thead><tr><th>sposób ataku / zapis hasła</th><th>czas</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="dim" style="font-size:.8rem">Szacunki orientacyjne (benchmarki hashcat dla jednej mocnej karty: MD5 ≈ 160 mld/s, SHA-1 ≈ 50 mld/s, bcrypt koszt 12 ≈ 1,5 tys./s). Czas to średnia – czasem szczęśliwy traf trafia szybciej.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <span class="pt">symulacja ataku</span>
+    <div class="row"><button id="pw-attack" class="danger">uruchom atak</button><span class="dim">wizualizacja kolejności zgadywania: słownik → wzorce → brute-force</span></div>
+    <div class="term" id="pw-term" style="margin-top:.6rem"></div>
+  </div>
+
+  <div class="grid two">
+    <div class="panel">
+      <span class="pt">brute-force vs słownik</span>
+      <p><b>Brute-force</b> – sprawdzanie wszystkich kombinacji: a, b, … aa, ab … Każdy dodatkowy znak mnoży pracę kilkadziesiąt razy.</p>
+      <p><b>Atak słownikowy</b> – listy miliardów haseł z dawnych wycieków, słowa, imiona, daty i ich przeróbki (Kasia → K@sia1995!). Dlatego „sprytne” hasła padają szybko.</p>
+    </div>
+    <div class="panel">
+      <span class="pt">pokaz: howsecureismypassword</span>
+      <div class="row" style="align-items:flex-start">
+        <div style="flex:1; min-width:220px"><p>Te same przykładowe hasła sprawdzimy w serwisie <b>How Secure Is My Password</b> – porównaj wynik z naszym.</p><p><a class="btn" data-link="hsimp" target="_blank" rel="noopener">otwórz serwis</a></p></div>
+        <div class="qr" data-qr-link="hsimp" data-cap="howsecureismypassword.net"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. HASŁA W BAZACH DANYCH ============ -->
+<section class="view" id="v-hashe" data-title="./hasla_w_bazach">
+  <h2 class="h-term">Hasła w bazach danych</h2>
+  <p class="lead">Porządny serwis nie zna Twojego hasła. Zapisuje tylko jego <b>hash</b> – „odcisk palca”, z którego nie da się odczytać hasła wprost. Da się je jednak <b>zgadywać</b>: haszujesz kandydata i porównujesz. Cała gra toczy się o to, jak szybko można zgadywać.</p>
+
+  <div class="panel">
+    <span class="pt">jak wygląda hasło w bazie</span>
+    <div class="input-wrap"><span class="ps">hasło&gt;</span><input type="text" id="h-in" autocomplete="off" spellcheck="false" value="kotek123" maxlength="40"></div>
+    <table class="t" style="margin-top:.6rem">
+      <tbody>
+        <tr><th style="width:15rem">MD5 <span class="bad">(przestarzały)</span></th><td class="mono" id="h-md5"></td></tr>
+        <tr><th>SHA-1 <span class="bad">(przestarzały)</span></th><td class="mono" id="h-sha1"></td></tr>
+        <tr><th>SHA-256 <span class="warn">(szybki, bez soli)</span></th><td class="mono" id="h-sha256"></td></tr>
+        <tr><th>PBKDF2 + sól <span class="good">(wolny)</span></th><td class="mono" id="h-slow"></td></tr>
+      </tbody>
+    </table>
+    <div class="row mt"><button id="h-resalt" class="cyan">nowa sól</button><span class="dim" id="h-slow-info"></span></div>
+    <p class="dim" style="font-size:.88rem">Zauważ: MD5 tego samego hasła jest <b>zawsze taki sam</b> – u każdego użytkownika i w każdym serwisie. Z solą (losowym dodatkiem) wynik za każdym razem jest inny, więc atakujący musi łamać każde konto osobno. Nowoczesne serwisy używają <b>bcrypt</b> lub <b>Argon2</b>, które są celowo wolne – w przeglądarce pokazujemy to samo zjawisko na PBKDF2.</p>
+  </div>
+
+  <div class="panel alert">
+    <span class="pt">wyciekła baza „sklep-przykład.pl” – łamiemy!</span>
+    <p>Fikcyjna baza 8 użytkowników z testowymi hasłami. Uruchom atak słownikowy (popularne hasła + słowa + imiona + przeróbki z cyframi i latami) i zobacz różnicę między MD5 a wolnym, solonym hashem.</p>
+    <div class="row">
+      <button id="db-md5" class="danger">atak na MD5</button>
+      <button id="db-slow" class="danger">atak na PBKDF2 + sól</button>
+      <button id="db-stop">stop</button>
+      <button id="db-reset">reset</button>
+    </div>
+    <table class="t" id="db-table" style="margin-top:.8rem">
+      <thead><tr><th>login</th><th>zapisany hash</th><th>hasło</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="grid three" style="margin-top:.8rem">
+      <div><span class="dim">sprawdzonych kandydatów</span><div class="big-num" id="db-count">0</div></div>
+      <div><span class="dim">prędkość (ten laptop)</span><div class="big-num" id="db-speed">–</div></div>
+      <div><span class="dim">złamanych kont</span><div class="big-num" id="db-cracked">0 / 8</div></div>
+    </div>
+    <p id="db-msg" class="warn"></p>
+  </div>
+
+  <div class="panel">
+    <span class="pt">brute-force na żywo</span>
+    <p>Wpisz krótkie hasło (do 5 znaków: małe litery i cyfry). Zamienimy je na MD5, a potem laptop sprawdzi <b>wszystkie</b> kombinacje po kolei, aż trafi.</p>
+    <div class="input-wrap"><span class="ps">krótkie&gt;</span><input type="text" id="bf-in" autocomplete="off" spellcheck="false" maxlength="5" placeholder="np. kot7"></div>
+    <div class="row mt"><button id="bf-go" class="danger">łam</button><button id="bf-stop">stop</button><span class="dim mono" id="bf-hash"></span></div>
+    <div class="term" id="bf-term" style="height:9rem; margin-top:.6rem"></div>
+  </div>
+</section>
+
+<!-- ============ 4. WYCIEKI ============ -->
+<section class="view" id="v-wycieki" data-title="./czy_moje_dane_wyciekly">
+  <h2 class="h-term">Czy moje dane wyciekły?</h2>
+  <p class="lead">Serwisy są regularnie włamywane, a bazy z adresami e-mail, telefonami i hasłami trafiają do sieci. <b>Have I Been Pwned</b> zbiera informacje o znanych wyciekach i pozwala sprawdzić, czy był w nich Twój adres.</p>
+
+  <div class="grid two">
+    <div class="panel">
+      <span class="pt">sprawdź samodzielnie</span>
+      <div class="row" style="align-items:flex-start">
+        <div style="flex:1; min-width:220px">
+          <p>Wpisz swój e-mail <b>sam</b>, na stronie serwisu – na swoim telefonie albo na laptopie obok. My niczego nie widzimy ani nie zapisujemy.</p>
+          <p><a class="btn" data-link="hibp" target="_blank" rel="noopener">otwórz Have I Been Pwned</a></p>
+        </div>
+        <div class="qr" data-qr-link="hibp" data-cap="haveibeenpwned.com"></div>
+      </div>
+    </div>
+    <div class="panel amber">
+      <span class="pt">wynik „Oh no — pwned!”. co teraz?</span>
+      <ol class="term-list">
+        <li>Sprawdź, <b>które serwisy</b> wyciekły i jakie dane (hasła? telefon?).</li>
+        <li>Zmień hasło w tym serwisie i <b>wszędzie, gdzie było takie samo</b>.</li>
+        <li>Włącz <b>MFA</b>, zaczynając od poczty e-mail.</li>
+        <li>Spodziewaj się <b>spersonalizowanego phishingu</b> – oszust zna Twoje imię i e-mail.</li>
+        <li>Wyciekł PESEL lub dowód? <b>Zastrzeż PESEL</b> w aplikacji mObywatel.</li>
+      </ol>
+      <p class="dim">Brak wyniku nie oznacza 100% bezpieczeństwa – nie każdy wyciek jest znany.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <span class="pt">jak wygląda wyciek? (fikcyjne dane)</span>
+    <pre class="ascii-small" style="color:var(--green)" id="leak-sample"></pre>
+    <p class="dim">Tak wygląda fragment typowego zrzutu bazy. Imię + telefon + historia zamówień = gotowy materiał na wiarygodną wiadomość phishingową. Hasła zapisane jako MD5 da się w dużej części złamać w kilka minut.</p>
+  </div>
+
+  <div class="panel">
+    <span class="pt">czy to hasło jest w wyciekach? (pwned passwords)</span>
+    <p>Sprawdź <b>przykładowe</b> hasło w bazie ponad miliarda haseł z wycieków. Do serwisu wysyłamy tylko <b>5 pierwszych znaków</b> skrótu SHA-1 – samo hasło nigdy nie opuszcza komputera (tzw. k-anonimowość).</p>
+    <div class="input-wrap"><span class="ps">hasło&gt;</span><input type="text" id="pp-check-in" autocomplete="off" spellcheck="false" placeholder="np. kochanie" maxlength="64"></div>
+    <div class="row mt"><button id="pp-check" class="cyan">sprawdź</button><span class="dim">wymaga internetu</span></div>
+    <pre class="term" id="pp-check-out" style="height:auto; min-height:5rem; margin-top:.6rem"></pre>
+  </div>
+</section>
+
+<!-- ============ 5. MFA ============ -->
+<section class="view" id="v-mfa" data-title="./ochrona_kont">
+  <h2 class="h-term">Ochrona kont: MFA i menedżer haseł</h2>
+  <p class="lead">Hasło może wyciec mimo wszystko. <b>MFA</b> (uwierzytelnianie wieloskładnikowe) to drugi zamek: do logowania potrzebne jest coś, co <b>masz</b> (telefon, klucz) albo czym <b>jesteś</b> (odcisk palca), a nie tylko coś, co <b>wiesz</b>.</p>
+
+  <div class="grid two">
+    <div class="panel">
+      <span class="pt">rodzaje MFA – od najsłabszego</span>
+      <pre class="ascii-small" style="color:var(--fg)">
+ brak MFA          [░░░░░░░░░░]  samo hasło
+ kod SMS           [███░░░░░░░]  lepiej niż nic (podatny na
+                                 przejęcie karty SIM i phishing)
+ aplikacja (TOTP)  [██████░░░░]  kody co 30 s w telefonie
+ powiadomienie     [██████░░░░]  uważaj na „zatwierdź” bez
+                                 sprawdzenia, kto się loguje
+ klucz / passkey   [██████████]  odporne na phishing –
+                                 działa tylko na prawdziwej stronie</pre>
+      <p class="dim">Zacznij od <b>poczty e-mail</b> – przez nią resetuje się hasła do wszystkiego innego. Potem bank, media społecznościowe, sklepy.</p>
+      <div class="row"><a class="btn" data-link="twofaDirectory" target="_blank" rel="noopener">gdzie włączyć MFA? (2fa.directory)</a></div>
+    </div>
+
+    <div class="panel">
+      <span class="pt">pokaz: kod z aplikacji (TOTP)</span>
+      <p>Tak działa aplikacja uwierzytelniająca: telefon i serwis znają wspólny sekret i co 30 sekund wyliczają z niego i z aktualnego czasu nowy 6-cyfrowy kod.</p>
+      <div class="totp-code" id="totp-code">------</div>
+      <div class="meter" id="totp-bar"></div>
+      <p class="dim mono" id="totp-secret" style="font-size:.8rem; word-break:break-all"></p>
+      <div class="row"><button id="totp-new" class="cyan">nowy sekret</button><button id="totp-qr">pokaż QR do aplikacji</button></div>
+      <div id="totp-qr-box" class="hidden" style="margin-top:.6rem"><div class="qr" id="totp-qr-el"></div><p class="dim" style="font-size:.8rem">Zeskanuj w Google Authenticator / Microsoft Authenticator / Aegis – kody będą identyczne jak tutaj. To tylko pokaz, potem usuń wpis.</p></div>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="panel">
+      <span class="pt">menedżer haseł – po co?</span>
+      <ul class="term-list">
+        <li>Pamiętasz <b>jedno</b> mocne hasło główne (najlepiej frazę) + MFA.</li>
+        <li>Menedżer <b>generuje</b> długie, losowe, różne hasła do każdego serwisu.</li>
+        <li><b>Sam wpisuje</b> hasła – i nie podpowie ich na fałszywej domenie, co chroni przed phishingiem.</li>
+        <li>Synchronizuje się między telefonem a komputerem.</li>
+      </ul>
+      <pre class="ascii-small">   ┌──────────────┐
+   │ HASŁO GŁÓWNE │──┬─► poczta      x7#Kq!2mZ…
+   └──────────────┘  ├─► bank        Rt9@vLw4E…
+                     ├─► sklep       p$3NfQ8aJ…
+                     └─► forum       Mz!6cY0hB…</pre>
+    </div>
+    <div class="panel amber">
+      <span class="pt">jak zacząć – 3 kroki</span>
+      <ol class="term-list">
+        <li><b>Wybierz menedżer</b>: wbudowany w przeglądarkę/telefon (Google, Apple, Firefox) albo osobny, np. Bitwarden (darmowy, chmura) lub KeePassXC (lokalny plik).</li>
+        <li><b>Ustaw hasło główne</b> – frazę z 5–6 słów, której nigdzie indziej nie używasz – i włącz MFA.</li>
+        <li><b>Przenoś konta stopniowo</b>: przy każdym logowaniu zmień hasło na wygenerowane. Zacznij od poczty i banku.</li>
+      </ol>
+      <div class="row"><a class="btn" data-link="bitwarden" target="_blank" rel="noopener">bitwarden.com</a><a class="btn" data-link="keepassxc" target="_blank" rel="noopener">keepassxc.org</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PHISHING ============ -->
+<section class="view" id="v-phishing" data-title="./phishing">
+  <h2 class="h-term">Phishing</h2>
+  <div class="panel">
+    <span class="pt" id="slide-num">slajd 1/5</span>
+    <div class="slide" id="slide"></div>
+    <div class="row mt"><button id="slide-prev">◄ wstecz</button><button id="slide-next" class="cyan">dalej ►</button><span class="dim">strzałki ← → też działają</span></div>
+  </div>
+
+  <div class="panel">
+    <span class="pt">prześwietl link</span>
+    <p>Wklej link (np. z podejrzanego SMS-a) – pokażemy, do kogo <b>naprawdę</b> prowadzi. Nic nie otwieramy.</p>
+    <div class="input-wrap"><span class="ps">url&gt;</span><input type="text" id="url-in" autocomplete="off" spellcheck="false" placeholder="https://…"></div>
+    <div class="row mt" id="url-examples"></div>
+    <div id="url-out" style="margin-top:.8rem"></div>
+  </div>
+</section>
+
+<!-- ============ 7. ROZPOZNAJ PHISHING ============ -->
+<section class="view" id="v-rozpoznaj" data-title="./rozpoznaj_phishing">
+  <h2 class="h-term">Rozpoznaj phishing</h2>
+  <p class="lead">Prawdziwa wiadomość czy oszustwo? Najedź na link, żeby zobaczyć, dokąd naprawdę prowadzi (jak w przeglądarce). Wszystkie firmy i osoby są fikcyjne.</p>
+  <div class="row"><span class="progress" id="ph-progress"></span><span class="spacer" style="flex:1"></span><span class="progress" id="ph-score"></span></div>
+  <div class="grid two" style="align-items:start">
+    <div>
+      <div id="ph-msg"></div>
+      <div class="hoverbar" id="ph-hover">najedź na link…</div>
+      <div class="row mt" id="ph-buttons">
+        <button class="danger big" id="ph-yes">to phishing</button>
+        <button class="big" id="ph-no">to prawdziwa wiadomość</button>
+      </div>
+    </div>
+    <div>
+      <div id="ph-result"></div>
+      <div class="row mt"><button id="ph-next" class="cyan hidden">następna ►</button><button id="ph-restart" class="hidden">zagraj jeszcze raz</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. QUIZ ============ -->
+<section class="view" id="v-quiz" data-title="./quiz">
+  <h2 class="h-term">Quiz o hasłach i cyberhigienie</h2>
+  <div class="panel">
+    <span class="pt" id="quiz-progress">pytanie 1</span>
+    <div id="quiz-body"></div>
+  </div>
+</section>
+
+<!-- ============ 9. VIRUSTOTAL ============ -->
+<section class="view" id="v-virustotal" data-title="./virustotal">
+  <h2 class="h-term">VirusTotal – sprawdź link lub plik</h2>
+  <p class="lead"><b>VirusTotal</b> sprawdza podejrzany link lub plik jednocześnie w ~70 silnikach antywirusowych i bazach złośliwych stron. Za darmo, bez instalacji.</p>
+  <div class="grid two">
+    <div class="panel">
+      <span class="pt">jak sprawdzić link – bez klikania</span>
+      <ol class="term-list">
+        <li>Na telefonie: <b>przytrzymaj</b> link → „kopiuj adres”. Na komputerze: prawy przycisk → „kopiuj link”.</li>
+        <li>Wejdź na <b>virustotal.com</b> → zakładka <b>URL</b>.</li>
+        <li>Wklej adres i naciśnij <b>Enter</b> (lupa).</li>
+        <li>Czytaj wynik: liczba silników, które oznaczyły adres (np. <span class="bad">5/94</span>).</li>
+      </ol>
+      <p class="warn">0 wykryć ≠ gwarancja. Nowe strony oszustów bywają jeszcze nieznane – zawsze patrz też na domenę i treść wiadomości.</p>
+      <div class="row" style="align-items:flex-start"><a class="btn" data-link="virustotal" target="_blank" rel="noopener">otwórz VirusTotal</a><div class="qr" data-qr-link="virustotal" data-cap="virustotal.com"></div></div>
+    </div>
+    <div class="panel">
+      <span class="pt">pokaz: plik testowy EICAR</span>
+      <p><b>EICAR</b> to oficjalny, całkowicie <b>nieszkodliwy</b> plik testowy. Antywirusy umówiły się, że będą go wykrywać jak wirusa – dzięki temu można bezpiecznie pokazać, jak wygląda alarm.</p>
+      <ol class="term-list">
+        <li>Pobierz plik testowy ze strony eicar.org (laptop pokazowy).</li>
+        <li>VirusTotal → zakładka <b>File</b> → wybierz plik.</li>
+        <li>Wynik: większość silników zgłasza „EICAR-Test-File”.</li>
+        <li>Dla porównania: wgraj zwykły plik tekstowy → 0 wykryć.</li>
+      </ol>
+      <p class="dim">Uwaga: nie wysyłaj do VirusTotal prywatnych dokumentów – przesłane pliki mogą zobaczyć badacze bezpieczeństwa.</p>
+      <div class="row"><a class="btn" data-link="eicar" target="_blank" rel="noopener">eicar.org – plik testowy</a></div>
+    </div>
+  </div>
+  <div class="panel">
+    <span class="pt">gdzie zgłosić oszustwo</span>
+    <div class="grid three">
+      <div><h3>SMS</h3><p>Przekaż podejrzanego SMS-a na numer <b class="big-num" style="font-size:1.4rem">8080</b> (bezpłatnie, CERT Polska).</p></div>
+      <div><h3>Strona / e-mail</h3><p>Zgłoś na <a data-link="certIncident" target="_blank" rel="noopener">incydent.cert.pl</a>.</p></div>
+      <div><h3>Straciłeś pieniądze</h3><p>Natychmiast zadzwoń do banku (zablokuj kartę/konto) i zgłoś sprawę na policję.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROWADZĄCY ============ -->
+<section class="view" id="v-prowadzacy" data-title="./prowadzacy">
+  <h2 class="h-term">Panel prowadzącego</h2>
+  <p class="lead">Ściąga dla osób przy stanowisku <b class="cyan">„<span data-cfg="standMotto"></span>”</b>. Prowadzący: <span data-cfg="clubName" class="todo"></span>, <span data-cfg="unit" class="todo"></span> · obsada: <span data-cfg="hostsInfo" class="todo"></span>.</p>
+
+  <div class="grid two">
+    <div class="panel">
+      <span class="pt">cel stanowiska</span>
+      <p>Pokazać na żywo, jak atakujący łamią hasła i wykorzystują wycieki danych, a następnie nauczyć gości prostych nawyków. Każdy wychodzi z <b>jedną konkretną czynnością do domu</b>: zmiana hasła, włączenie MFA lub instalacja menedżera haseł.</p>
+      <p class="dim">Odbiorcy: od uczniów po seniorów, bez wiedzy technicznej. Dopasuj zakres do gościa.</p>
+    </div>
+    <div class="panel">
+      <span class="pt">scenariusz wizyty (5–10 min, modułowo)</span>
+      <table class="t">
+        <thead><tr><th>blok</th><th>forma</th><th>zakładka</th></tr></thead>
+        <tbody>
+          <tr><td>Hasło czy fraza?</td><td>rozmowa przy plakacie, przykłady</td><td><a href="#fraza">1</a></td></tr>
+          <tr><td>Jak łamią hasła</td><td>pokaz na żywo + HSIMP</td><td><a href="#lamanie">2</a></td></tr>
+          <tr><td>Hasła w bazach danych</td><td>demonstracja łamania próbek hashy</td><td><a href="#hashe">3</a></td></tr>
+          <tr><td>Czy moje dane wyciekły?</td><td>samodzielne sprawdzenie przez gościa</td><td><a href="#wycieki">4</a></td></tr>
+          <tr><td>Ochrona kont</td><td>rozmowa i pokaz (TOTP)</td><td><a href="#mfa">5</a></td></tr>
+          <tr><td>Phishing</td><td>krótka prezentacja z przykładami</td><td><a href="#phishing">6</a></td></tr>
+          <tr><td>Zadania interaktywne</td><td>rozpoznaj phishing, quiz, VirusTotal</td><td><a href="#rozpoznaj">7</a> <a href="#quiz">8</a> <a href="#virustotal">9</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="panel alert">
+      <span class="pt">bezpieczeństwo i prywatność gości</span>
+      <ul class="term-list">
+        <li>Prosimy, by goście <b>nie wpisywali prawdziwych haseł</b> – tylko przykładowe/testowe.</li>
+        <li>Sprawdzenie e-maila w HIBP jest <b>dobrowolne i robi je sam gość</b>. Nic nie zapisujemy.</li>
+        <li>Łamiemy wyłącznie <b>wygenerowane przez nas hashe testowe</b>.</li>
+        <li>Strona czyści pola po <span data-cfg="idleSeconds"></span> s bezczynności. Po każdym gościu możesz nacisnąć <span class="kbd">Esc</span> dwa razy – natychmiastowy reset.</li>
+        <li>Na laptopie z HIBP: po gościu zamknij kartę / wyczyść pole e-mail.</li>
+      </ul>
+    </div>
+    <div class="panel amber">
+      <span class="pt">checklista przed otwarciem</span>
+      <div id="checklist"></div>
+      <div class="row mt"><button id="check-reset">wyczyść checklistę</button><span class="dim" style="font-size:.8rem">zapisywana tylko na tym laptopie</span></div>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="panel">
+      <span class="pt">co wyniesie uczestnik</span>
+      <ul class="term-list">
+        <li>potrafi zbudować mocne hasło wyrazowe i wie, dlaczego nie powtarza haseł,</li>
+        <li>wie, jak sprawdzić, czy jego dane wyciekły, i co wtedy zrobić,</li>
+        <li>rozumie, po co są MFA i menedżer haseł,</li>
+        <li>rozpoznaje typowe sygnały phishingu,</li>
+        <li>wie, jak sprawdzić podejrzany link lub plik w VirusTotal.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <span class="pt">skróty klawiszowe</span>
+      <table class="t">
+        <tbody>
+          <tr><td><span class="kbd">0</span>–<span class="kbd">9</span></td><td>przełączanie zakładek (gdy kursor nie jest w polu)</td></tr>
+          <tr><td><span class="kbd">P</span></td><td>ten panel</td></tr>
+          <tr><td><span class="kbd">F</span></td><td>pełny ekran</td></tr>
+          <tr><td><span class="kbd">+</span> / <span class="kbd">-</span></td><td>powiększ / pomniejsz (duży monitor)</td></tr>
+          <tr><td><span class="kbd">Esc</span> <span class="kbd">Esc</span></td><td>reset dla kolejnego gościa</td></tr>
+          <tr><td><span class="kbd">← →</span></td><td>slajdy phishingu</td></tr>
+        </tbody>
+      </table>
+      <div class="row mt"><button id="btn-print" class="cyan">drukuj ulotki z kodami QR</button><button id="btn-reset-now" class="danger">reset teraz</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span data-cfg="standName"></span> · <span data-cfg="eventName"></span> · <span data-cfg="clubName"></span> · nic nie zapisujemy, nic nie wysyłamy
+</footer>
+
+<!-- ekran powitalny po bezczynności -->
+<div id="attract" class="hidden">
+  <img id="attract-logo" class="attract-logo" alt="">
+  <pre class="banner" id="banner-attract"></pre>
+  <p class="hook">Ile wytrzyma <b>Twoje hasło</b>?</p>
+  <p class="dim">Zobacz, jak komputer łamie hasła · sprawdź, czy Twoje dane wyciekły · rozpoznaj phishing</p>
+  <p class="tap">[ dotknij, aby zacząć ]</p>
+</div>
+
+<div id="toast"></div>
+
+<!-- ulotka do druku (widoczna tylko przy drukowaniu) -->
+<div id="ulotka-print"></div>
+
+<!-- Generator kodów QR (z CDN). Bez internetu zamiast kodów pokażą się adresy. -->
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/md5.js"></script>
+<script src="js/core.js"></script>
+<script src="js/passwords.js"></script>
+<script src="js/hashes.js"></script>
+<script src="js/protect.js"></script>
+<script src="js/phishing.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>
