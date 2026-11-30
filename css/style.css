@@ -312,7 +312,6 @@ table.t tr.safe td.pw { color: var(--green); }
 
 /* --- prowadzący --- */
 .kbd { border: 1px solid var(--green-dim); padding: 0 .35rem; color: var(--cyan); font-size: .85rem; }
-.todo { color: var(--amber); }
 
 /* --- toast --- */
 #toast {

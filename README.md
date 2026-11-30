@@ -8,16 +8,6 @@ Strona na stanowisko na Śląskim Festiwalu Nauki. Terminal / ASCII, działa w p
 - Bez Pythona: otwórz `index.html` w Chrome/Edge/Firefox. Wszystko powinno działać tak samo.
 - Internet jest potrzebny tylko do: kodów QR (biblioteka z CDN), sprawdzania haseł w Pwned Passwords i linków do zewnętrznych serwisów. Bez sieci zamiast kodów QR pojawią się adresy.
 
-## Do uzupełnienia przez koło
-
-1. **Logo** (już wgrane, kolorystyka 03_EMERALD_SOC, napis C(y|er)berUS):
-   - `assets/logo.svg` – duże logo na ekranie startowym i ekranie powitalnym,
-   - `assets/sygnet.svg` – sygnet w pasku u góry i ikona karty,
-   - `assets/logo_druk.svg` – poziome logo z ciemnym napisem (07_MONO_LIGHT) na ulotki.
-   Chcesz napis „CerberUS” albo inną kolorystykę? Podmień pliki na odpowiedniki z paczki logo (te same nazwy w `assets/`). Kolory strony są w `css/style.css` (`--green`, `--emerald`, `--green-faint`).
-2. **Dane koła:** w `js/config.js` → `unit` (uczelnia/wydział) i `hostsInfo` (obsada stanowiska).
-3. Opcjonalnie: `idleSeconds` – po ilu sekundach bezczynności strona czyści pola i wraca do startu.
-
 ## Zakładki (klawisze 0–9, P)
 
 | # | zakładka | co jest w środku |

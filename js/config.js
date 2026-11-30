@@ -5,7 +5,7 @@
    =================================================================== */
 window.STREFA_CONFIG = {
   clubName: 'Koło Naukowe Cyberbezpieczeństwa C(y|er)berUS',
-  unit: '[jednostka / uczelnia]',
+  unit: '',                         // opcjonalnie, np. 'Wydział …, Uczelnia …' – puste = nie wyświetla się
   logo: 'assets/logo.svg',          // duże logo (ekran startowy) – wersja Emerald SOC
   logoSmall: 'assets/sygnet.svg',   // sygnet w pasku u góry
   logoPrint: 'assets/logo_druk.svg',// logo na ulotkę (ciemne na białym papierze)
@@ -13,7 +13,7 @@ window.STREFA_CONFIG = {
   eventName: 'Śląski Festiwal Nauki',
   standName: 'Strefa odporności',
   standMotto: 'Proste hasło, wielki problem!',
-  hostsInfo: '[liczba osób na stanowisku]',
+  hostsInfo: '',                    // opcjonalnie, np. '3 osoby' – puste = nie wyświetla się
 
   // Po tylu sekundach bez dotyku/klawiatury strona czyści wszystkie pola
   // i wraca do ekranu startowego (prywatność kolejnych gości).

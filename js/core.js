@@ -159,7 +159,14 @@
   };
 
   function fillConfig() {
-    $$('[data-cfg]').forEach((el) => { el.textContent = CFG[el.dataset.cfg]; });
+    // Puste lub niewypełnione pola (np. „[jednostka]”) chowamy razem z ich otoczką [data-opt].
+    $$('[data-cfg]').forEach((el) => {
+      const v = String(CFG[el.dataset.cfg] ?? '').trim();
+      const filled = v && !/^\[.*\]$/.test(v);
+      el.textContent = filled ? v : '';
+      const wrap = el.closest('[data-opt]');
+      if (wrap) wrap.hidden = !filled;
+    });
     $$('[data-link]').forEach((el) => { el.href = CFG.links[el.dataset.link]; });
     $$('[data-qr-link]').forEach((el) => SO.renderQR(el, CFG.links[el.dataset.qrLink], el.dataset.cap));
     $('#start-sub').textContent = `${CFG.eventName} · „${CFG.standMotto}” · ${CFG.clubName}`;
@@ -295,7 +302,6 @@
     'Laptop do HIBP: otwarta strona haveibeenpwned.com, pusta historia',
     'Plik testowy EICAR pobrany na laptop pokazowy (antywirus może go zablokować – sprawdź wcześniej!)',
     'Ulotki z kodami QR wydrukowane',
-    'Logo koła w assets/, nazwa koła uzupełniona w js/config.js',
     'Każdy prowadzący zna zasadę: żadnych prawdziwych haseł gości',
   ];
   const CK = 'strefa-checklist';
@@ -315,7 +321,7 @@
   function buildLeaflet() {
     const L = CFG.links;
     const q = (url, cap) => `<div>${SO.qrSVG(url, 3) || ''}${SO.esc(cap)}</div>`;
-    const unit = /^\[/.test(CFG.unit) ? '' : SO.esc(CFG.unit);
+    const unit = !CFG.unit || /^\[/.test(CFG.unit) ? '' : SO.esc(CFG.unit);
     const logo = `<div class="club"><img src="${SO.esc(CFG.logoPrint || CFG.logo)}" onerror="this.remove()" alt="">${unit}</div>`;
     const leaf = `<div class="leaf">${logo}
       <h1>Strefa odporności</h1>
